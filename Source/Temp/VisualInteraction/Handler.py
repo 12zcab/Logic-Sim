@@ -5,6 +5,7 @@
 # import asyncio
 # import time
 # import random
+# import copy
 
 # Parent = sys.modules[__name__]
 
@@ -30,7 +31,6 @@
 #     }
 
 #     return [Function, Kwargs]
-
 
 
 # class Seperator:
@@ -150,3 +150,9 @@
 #         for net in Object2.Nets:
 #             net.Value = net.Value * Change
 
+#     @staticmethod
+#     def OverrideComponent(Main, Object):
+#         NewData = copy.deepcopy(Main)
+#         # Function from node engine
+#         Object = None
+#         return NewData
