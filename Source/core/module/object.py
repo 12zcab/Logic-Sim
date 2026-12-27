@@ -308,7 +308,35 @@ class Component:
         for io in self.IO.values():
             io.parent = self
         self._freeze_internal_nets()
-
+    def addIO(self, IOName):
+        if isinstance(IOName, IO):
+            io = IOName
+            io.parent = self
+            name = io.Name
+        else:
+            name = IOName
+            io = IO(name, parentComponent=self)
+        if name in self.IO and self.IO[name] is not io:
+            self.delIO(name)
+        self.IO[name] = io
+        if io.Net:
+            io._module_net = io.Net.root
+        return io
+    def delIO(self, IOName):
+        if isinstance(IOName, IO):
+            IOName = IOName.Name
+        if IOName not in self.IO:
+            raise KeyError(f"IO '{IOName}' does not exist on component '{self.Name}'")
+        io = self.IO[IOName]
+        old_net = io.Net
+        io.disconnectNet()
+        if io.Net:
+            io.Net.remove(io)
+        io._module_net = None
+        io.parent = None
+        del self.IO[IOName]
+        if old_net and old_net is not io.Net:
+            old_net.resolve()
     def export(self) -> dict:
         """Base export for all Component subclasses (exports class name, Name, IOs, guiNode, and custom_data)."""
         node_obj = getattr(self, "guiNode", None)
@@ -355,7 +383,15 @@ class Component:
             if io.Net is not None and io.Net.root not in NetArray:
                 NetArray.append(io.Net.root) 
         return NetArray
-
+    def togglePin(self,name):
+        for phase_val in ((Logic.ONE,Strength.STRONG), (Logic.ZERO, Strength.STRONG) ,(Logic.Z,Strength.HIGHZ)):
+            self.setPin(name,phase_val[0],phase_val[1])
+    def setPin(self, name, val, strength=Strength.STRONG, passes=2):
+        self.IO[name].setPower(val, strength, Delay=0)
+        for _ in range(passes):
+            for net in self.getNet():
+                net.resolve()
+            self.update()
 
 class Module(Component):
     def __init__(self, Name, ModuleIO=None, InnerBlock=None):
