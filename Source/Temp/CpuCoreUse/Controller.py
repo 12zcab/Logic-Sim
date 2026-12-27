@@ -119,5 +119,3 @@
 
 #             if self.Estimator:
 #                 self.Estimator.Compare(RunningFunction, cpuUsage)
-
-    
