@@ -33,7 +33,7 @@ Erm sorry i hv not yet prepared
 
 [Docs Readme](Docs/README.md)
 
-[Tutorial(Not Yet Finished)](Docs/Tutorial/BasicLogicStuff.md)
+[Basic Tutorial](Docs/Tutorial/BasicLogicStuff.md)
 
 
 # How can I modify this project?

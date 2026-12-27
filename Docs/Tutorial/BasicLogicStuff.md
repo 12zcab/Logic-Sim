@@ -327,3 +327,6 @@ After that, write the look up table into ROM and connect it to the seven segment
 TADAAAA
 
 ![Finished_Animated](IMG/chap1_3.gif)
+
+## Syncronized Version
+[Download Project File](SAVE/chap1.LSproj)
